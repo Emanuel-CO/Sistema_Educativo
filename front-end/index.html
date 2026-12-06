@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Administración de aprendices del Sistema Educativo">
+  <title>Gestión de aprendices</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <p class="eyebrow">Sistema Educativo</p>
+      <h1>Gestión de aprendices</h1>
+    </div>
+    <span id="health-status" class="health" role="status">Comprobando API…</span>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Registro</p>
+          <h2 id="form-title">Nuevo aprendiz</h2>
+        </div>
+      </div>
+      <form id="apprentice-form">
+        <div class="form-grid">
+          <label>Documento<input name="documento" required maxlength="30"></label>
+          <label>Nombres<input name="nombres" required maxlength="100"></label>
+          <label>Apellidos<input name="apellidos" required maxlength="100"></label>
+          <label>Correo<input name="correo" type="email" maxlength="150"></label>
+          <label>Teléfono<input name="telefono" type="tel" maxlength="30"></label>
+          <label>Fecha de nacimiento<input name="fechaNacimiento" type="date"></label>
+          <label>Ciudad<input name="ciudad" maxlength="100"></label>
+          <label>Estado
+            <select name="estado" required>
+              <option value="Activo">Activo</option>
+              <option value="Inactivo">Inactivo</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-actions">
+          <button id="submit-button" type="submit">Guardar aprendiz</button>
+          <button id="cancel-edit" class="button-secondary" type="button" hidden>Cancelar edición</button>
+        </div>
+      </form>
+      <p id="form-message" class="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Directorio</p>
+          <h2>Aprendices registrados</h2>
+        </div>
+        <button id="reload-button" class="button-secondary" type="button">Actualizar lista</button>
+      </div>
+      <form id="search-form" class="search-form">
+        <label class="sr-only" for="search-text">Buscar por nombre, apellido o documento</label>
+        <input id="search-text" name="texto" type="search" placeholder="Nombre, apellido o documento">
+        <button type="submit">Buscar</button>
+        <button id="clear-search" class="button-secondary" type="button">Limpiar</button>
+      </form>
+      <p id="list-message" class="message" role="status" aria-live="polite"></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Documento</th>
+              <th>Aprendiz</th>
+              <th>Correo</th>
+              <th>Teléfono</th>
+              <th>Ciudad</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="apprentice-list"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer>API: <code>http://localhost:8080</code></footer>
+</body>
+</html>
