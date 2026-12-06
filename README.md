@@ -24,13 +24,13 @@ Evidencia de la actividad complementaria de Java: aplicación de arquitectura po
    cp .env.example .env
    ```
 
-2. Desde la raíz del proyecto, inicia PostgreSQL. El archivo `.env` contiene tanto las variables para Spring como las variables iniciales del contenedor:
+2. Desde la raíz del proyecto, inicia PostgreSQL con Docker Compose. Compose lee las variables `DB_NAME`, `DB_USER`, `DB_PASSWORD` y `DB_PORT` desde `.env`:
 
    ```bash
-   docker run --name sistema-educativo-db --env-file .env -p 5433:5432 -d postgres:16
+   docker compose up -d
    ```
 
-   Si el contenedor ya existe, arráncalo con `docker start sistema-educativo-db`. Para revisar su estado usa `docker ps`.
+   Para revisar el contenedor usa `docker compose ps`. Los datos se conservan en el volumen `postgres_data` incluso al detenerlo con `docker compose down`.
 
 ## Ejecutar el backend
 
