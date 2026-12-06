@@ -1,6 +1,6 @@
 # Sistema Educativo
 
-Aplicación de arquitectura por capas con Spring Boot, PostgreSQL y un cliente web en HTML, CSS y JavaScript.
+Evidencia de la actividad complementaria de Java: aplicación de arquitectura por capas con Spring Boot, PostgreSQL y un cliente web en HTML, CSS y JavaScript.
 
 ## Requisitos
 
