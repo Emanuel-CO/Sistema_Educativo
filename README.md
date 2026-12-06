@@ -10,7 +10,7 @@ Evidencia de la actividad complementaria de Java: aplicación de arquitectura po
 
 ## Configurar PostgreSQL con Docker
 
-1. Copia `.env.example` a `.env` y cambia `DB_PASSWORD` y `POSTGRES_PASSWORD` por una clave propia. Ambos valores deben coincidir.
+1. Copia `.env.example` a `.env` y cambia `DB_PASSWORD` por una clave propia. No compartas ni subas el archivo `.env`.
 
    Windows PowerShell:
 
