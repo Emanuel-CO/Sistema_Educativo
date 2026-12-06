@@ -4,9 +4,9 @@ services:
     container_name: sistema-educativo-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_DB: ${DB_NAME:?Define DB_NAME in .env}
-      POSTGRES_USER: ${DB_USER:?Define DB_USER in .env}
-      POSTGRES_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD in .env}
+      POSTGRES_DB: sistema_educativo_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: emanuel0807
     ports:
       - "${DB_PORT:?Define DB_PORT in .env}:5432"
     volumes:
